@@ -1,31 +1,37 @@
-# zenji_shop documentation
+# ZENJI storefront: documentation
 
-ZENJI is a static streetwear storefront (demo, no checkout). The docs below describe
-the architecture, the decisions behind it, and which requirements the code covers.
+ZENJI is a static streetwear storefront demo: ten products, a bag and a wishlist kept in the
+browser, and no checkout. It is hand-written HTML, CSS and ES modules, served by GitHub Pages with
+no build step and no backend.
 
-Last reviewed: 2026-12-05 (reconstructed from the code, see the backfill notes in each ADR).
+## The five pillars
 
-## What is where
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context → containers → components → code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement → design → code → test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-| Folder | Holds |
-|--------|-------|
-| [architecture/](architecture/README.md) | arc42 architecture documentation, twelve sections, one file each |
-| [adr/](adr/README.md) | Architecture Decision Records (ADRs): why the system is built the way it is |
-| [requirements/](requirements/traceability-matrix.md) | Requirements traceability matrix: requirement, design, code, tests, status |
+## Where to start
 
-Start with the [arc42 introduction](architecture/01-introduction-and-goals.md) for the
-product view, or the [building block view](architecture/05-building-block-view.md) for
-the code layout.
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-## Docs as code
+## Other documentation
 
-These rules apply to every change in this repository.
+- [README](../README.md): the project's own readme. Run it locally, and the notes for editors.
+- [ARCHITECTURE.md](../ARCHITECTURE.md): an older architecture note. Its stack section describes an
+  intended stack that the code does not use. Treat it as out of date (see R-03 in
+  [arc42 §11](02-arc42/11-risks-and-technical-debt.md)).
 
-- Docs live in the repository, next to the code. They are Markdown files with Mermaid diagrams.
-- A change to behaviour, structure or configuration updates the matching docs in the same
-  pull request as the code.
-- A new architectural decision gets a new ADR in [adr/](adr/README.md). Never rewrite an
-  accepted ADR. To change a decision, write a new ADR that supersedes the old one and mark
-  the old one as superseded.
-- Every new requirement gets a row in the [traceability matrix](requirements/traceability-matrix.md).
-- Start a new ADR from [adr/template.md](adr/template.md).
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `07aaa1d` | Whole repository. Migrated from the 2026-12-05 layout to the five pillars. |
